@@ -1,0 +1,15 @@
+@keyframes ap-mesh { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,-4%,0) scale(1.08); } }
+@keyframes ap-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.ap-mesh { background:
+  radial-gradient(40% 60% at 15% 20%, rgb(83 218 250 / .18), transparent 70%),
+  radial-gradient(45% 55% at 85% 80%, rgb(56 130 246 / .18), transparent 70%); animation: ap-mesh 14s ease-in-out infinite; }
+.ap-menu { animation: ap-menu-in .25s ease-out; }
+.ap-node { transition: background-color .4s, box-shadow .4s, border-color .4s; }
+.ap-step[data-lit="true"] .ap-node { background: var(--color-lime); border-color: var(--color-lime); box-shadow: 0 0 0 6px rgb(83 218 250 / .15); }
+.ap-step[data-lit="true"] .ap-rail { background: var(--color-lime); }
+.ap-rail { transition: background-color .5s; }
+.ap-accent { background: linear-gradient(90deg, transparent, var(--color-lime), transparent); height: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .ap-mesh, .ap-menu { animation: none; }
+  .ap-node, .ap-rail { transition: none; }
+}

@@ -1,0 +1,106 @@
+.svc-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.svc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(83 218 250 / 0.45);
+  box-shadow: 0 20px 45px -24px rgb(83 218 250 / 0.22);
+}
+
+.svc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgb(83 218 250 / 0.14), transparent 62%);
+}
+
+.svc-card:hover::before {
+  opacity: 1;
+}
+
+.svc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(240px circle at var(--mx) var(--my), #53dafa, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.svc-card:hover::after {
+  opacity: 1;
+}
+
+.svc-num {
+  font-family: var(--font-mono);
+  color: rgb(28 43 68 / 0.9);
+  font-size: 2.75rem;
+  line-height: 1;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.svc-card:hover .svc-num {
+  color: rgb(83 218 250 / 0.45);
+}
+
+@keyframes svc-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes svc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes svc-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.svc-flow {
+  stroke-dasharray: 4 8;
+  animation: svc-dash 1.6s linear infinite;
+}
+
+.svc-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-spin 18s linear infinite;
+}
+
+.svc-node {
+  animation: svc-pulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-flow,
+  .svc-gear,
+  .svc-node {
+    animation: none !important;
+  }
+  .svc-card,
+  .svc-card::before,
+  .svc-card::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}

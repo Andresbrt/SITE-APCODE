@@ -1,0 +1,15 @@
+.contact-field{transition:border-color .2s,box-shadow .2s}
+.contact-field:focus{outline:none;border-color:var(--color-lime);box-shadow:0 0 0 3px rgb(83 218 250/.3)}
+.contact-field[aria-invalid="true"]{border-color:#f87171}
+.contact-chip{display:block;cursor:pointer}
+.contact-chip span{transition:border-color .2s,background-color .2s,transform .2s}
+.contact-chip:hover span{border-color:var(--color-lime)}
+.contact-chip input:checked+span{border-color:var(--color-lime);background:rgb(83 218 250/.12);font-weight:600}
+.contact-chip input:focus-visible+span{box-shadow:0 0 0 3px rgb(83 218 250/.4)}
+.contact-progress{height:4px;border-radius:9999px;background:var(--color-border);overflow:hidden}
+.contact-progress span{display:block;height:100%;background:var(--color-lime);transition:width .4s ease}
+.contact-btn{transition:transform .2s,background-color .2s,box-shadow .2s}
+.contact-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgb(83 218 250/.25)}
+@keyframes contact-pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.contact-pop{animation:contact-pop .35s ease-out both}
+@media (prefers-reduced-motion:reduce){.contact-field,.contact-chip span,.contact-progress span,.contact-btn{transition:none}.contact-btn:hover:not(:disabled){transform:none}.contact-pop{animation:none}}

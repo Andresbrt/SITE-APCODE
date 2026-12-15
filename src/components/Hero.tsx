@@ -24,7 +24,7 @@ export function Hero() {
           </h1>
           <p className="animate-fade-up mt-6 max-w-2xl text-lg text-muted [animation-delay:200ms]">{h.text}</p>
           <div className="animate-fade-up mt-10 flex flex-wrap gap-4 [animation-delay:300ms]">
-            <LinkButton href="/contacto">Cuéntanos tu proyecto</LinkButton>
+            <LinkButton href="/contacto">Solicitar cotización</LinkButton>
             <LinkButton href="/proyectos" variant="ghost">Ver proyectos</LinkButton>
           </div>
         </div>

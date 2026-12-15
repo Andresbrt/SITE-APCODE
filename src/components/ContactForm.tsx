@@ -24,7 +24,7 @@ export function ContactForm({ whatsapp, options }: { whatsapp: string; options: 
     setLink("");
     if (Object.keys(nextErrors).length) return;
     const message = [
-      "Hola, AP Code Solutions. Quiero consultar por un proyecto.",
+      "Hola, AP Code Solutions. Quiero solicitar una cotización para un proyecto.",
       "",
       "Nombre: " + values.name,
       "Correo: " + values.email,

@@ -9,7 +9,7 @@ export function CtaBanner({ title = "¿Tienes un proyecto en mente?", text = "Cu
         <div className="relative">
           <h2 id="cta-t" className="text-2xl font-bold sm:text-4xl">{title}</h2>
           <p className="mt-3 max-w-xl text-muted">{text}</p>
-          <div className="mt-6"><LinkButton href="/contacto">Ir a contacto</LinkButton></div>
+          <div className="mt-6"><LinkButton href="/contacto">Solicitar cotización</LinkButton></div>
         </div>
       </div>
     </section>

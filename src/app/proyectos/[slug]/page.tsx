@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { CtaBanner } from "@/components/CtaBanner";
+import { CaseStory } from "@/components/CaseStory";
 import { getProject, getProjects } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,7 +23,13 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
   return (
     <>
-      <PageHeader title={p.name} intro={p.summary} crumbs={[{ name: "Proyectos", path: "/proyectos" }, { name: p.name, path: `/proyectos/${p.slug}` }]} />
+      <PageHeader
+        title={p.name}
+        intro={p.summary}
+        crumbs={[{ name: "Portafolio", path: "/proyectos" }, { name: p.name, path: `/proyectos/${p.slug}` }]}
+        actions={p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-lime px-6 py-3 font-semibold text-black hover:bg-lime-dark">Visitar sitio web ↗</a>}
+      />
+      <CaseStory project={p} />
       {p.preview && (
         <Section id="vistas" title="Vistas del sitio">
           <div className="grid items-start gap-6 md:grid-cols-[3fr_1fr]">
@@ -39,16 +46,12 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </Section>
       )}
-      {p.challenge && <Section id="reto" title="El reto"><p className="max-w-3xl text-lg text-muted">{p.challenge}</p></Section>}
-      {p.solution && <Section id="solucion" title="La solución"><p className="max-w-3xl text-lg text-muted">{p.solution}</p></Section>}
       {p.technologies?.length ? <Section id="tec" title="Tecnologías"><p className="text-muted">{p.technologies.join(" · ")}</p></Section> : null}
-      {p.result && <Section id="resultado" title="Resultado"><p className="max-w-3xl text-lg text-muted">{p.result}</p></Section>}
       {p.images?.length ? (
         <Section id="imagenes" title="Capturas">
           <ul className="grid gap-6 sm:grid-cols-2">{p.images.map((i) => <li key={i.src}><Image src={i.src} alt={i.alt} width={i.width} height={i.height} className="rounded-xl border border-border" /></li>)}</ul>
         </Section>
       ) : null}
-      {p.url && <p className="mx-auto max-w-6xl px-6"><a className="text-lime hover:underline" href={p.url} rel="noopener noreferrer">Visitar el proyecto →</a></p>}
       <CtaBanner />
     </>
   );

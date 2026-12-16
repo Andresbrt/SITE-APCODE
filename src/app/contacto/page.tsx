@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { es } from "@/content/es";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
+import { buildWhatsAppUrl } from "@/lib/validation";
 
 export const metadata = pageMetadata({
   title: "Contacto y cotizaciones",
@@ -12,7 +13,10 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   const { projectTypes, budgets, timelines } = es.contact;
-  const directLink = "https://wa.me/" + siteConfig.whatsapp + "?text=" + encodeURIComponent("Hola, AP Code Solutions. Quiero solicitar una cotización para un proyecto.");
+  const directLink = buildWhatsAppUrl(
+    siteConfig.whatsapp,
+    "Hola, AP Code Solutions. Quiero solicitar una cotización para un proyecto."
+  );
   return (
     <>
       <PageHeader title={es.contact.title} intro="Comparte los detalles de tu idea para solicitar una cotización por WhatsApp." crumbs={[{ name: "Contacto", path: "/contacto" }]} />

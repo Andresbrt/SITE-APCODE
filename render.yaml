@@ -10,10 +10,12 @@ services:
         value: 22
       - key: NEXT_PUBLIC_SITE_URL
         value: https://apcodesolutions.com.co
+    # Render sirve automáticamente out/404.html con estado HTTP 404 cuando no existe el archivo.
+    # No usamos una regla `type: rewrite` (/* -> /404.html) porque devolvería HTTP 200 (soft 404).
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
@@ -25,13 +27,34 @@ services:
         value: strict-origin-when-cross-origin
       - path: /*
         name: Permissions-Policy
-        value: camera=(), microphone=(), geolocation=(), payment=()
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
       - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: same-origin
+      - path: /*
+        name: X-Permitted-Cross-Domain-Policies
+        value: none
+      - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000; includeSubDomains
+      - path: /404.html
+        name: X-Robots-Tag
+        value: noindex
+      - path: /404/*
+        name: X-Robots-Tag
+        value: noindex
+      - path: /opengraph-image
+        name: Content-Type
+        value: image/png
+      - path: /opengraph-image
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /icon.svg
+        name: Cache-Control
+        value: public, max-age=86400
       - path: /_next/static/*
         name: Cache-Control
         value: public, max-age=31536000, immutable

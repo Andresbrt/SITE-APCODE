@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 import { getNav } from "@/lib/content";
 import { MobileNav } from "./MobileNav";
 import { HeaderBar } from "./brand/HeaderBar";

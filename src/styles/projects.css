@@ -8,6 +8,7 @@
   transition: border-color .2s;
 }
 .project-card:hover, .project-card:focus-within { border-color: #3199b7; }
+.project-card :focus-visible { outline-color: #176783; }
 .project-featured {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -25,7 +26,7 @@
   text-transform: uppercase;
   letter-spacing: .15em;
 }
-.project-card h3 { margin: 12px 0 0; font-size: clamp(25px, 3vw, 38px); font-weight: 700; letter-spacing: -.04em; }
+.project-card h2, .project-card h3 { margin: 12px 0 0; font-size: clamp(25px, 3vw, 38px); font-weight: 700; letter-spacing: -.04em; }
 .project-title-link::after { content: ''; position: absolute; inset: 0; }
 .project-summary { margin-top: 12px; color: #42556a; line-height: 1.65; }
 .project-detail-label { display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 700; color: #176783; }

@@ -7,6 +7,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { CaseStory } from "@/components/CaseStory";
 import { getProject, getProjects } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { safeExternalUrl } from "@/lib/validation";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -21,13 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
+  const externalUrl = p.url ? safeExternalUrl(p.url) : null;
   return (
     <>
       <PageHeader
         title={p.name}
         intro={p.summary}
         crumbs={[{ name: "Proyectos", path: "/proyectos" }, { name: p.name, path: `/proyectos/${p.slug}` }]}
-        actions={p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-lime px-6 py-3 font-semibold text-black hover:bg-lime-dark">Visitar sitio web ↗</a>}
+        actions={externalUrl && (
+          <a href={externalUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-lime px-6 py-3 font-semibold text-black hover:bg-lime-dark">
+            Visitar sitio web<span className="sr-only"> de {p.name} (se abre en una nueva pestaña)</span> <span aria-hidden="true">↗</span>
+          </a>
+        )}
       />
       <CaseStory project={p} />
       {p.preview && (

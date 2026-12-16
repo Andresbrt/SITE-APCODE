@@ -6,7 +6,13 @@ import { getProjects } from "@/lib/content";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const u = (p: string, priority: number) => ({ url: `${siteConfig.url}${canonicalPath(p)}`, priority, changeFrequency: "monthly" as const });
+  const lastModified = new Date();
+  const u = (p: string, priority: number) => ({
+    url: `${siteConfig.url}${canonicalPath(p)}`,
+    lastModified,
+    priority,
+    changeFrequency: "monthly" as const,
+  });
   return [
     u("/", 1), u("/nosotros", 0.6), u("/contacto", 0.8),
     // Servicios y blog: rutas en src/app/_pendientes. Al activarlas, añade aquí sus URLs (ver README).

@@ -1,29 +1,50 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import type { Service } from "@/content/types";
+import { safeExternalUrl } from "@/lib/validation";
 
 /** URLs canónicas con barra final (coincide con trailingSlash en next.config.ts). */
 export const canonicalPath = (p: string) => (p === "/" || p.endsWith("/") ? p : `${p}/`);
 
-type Opts = { title: string; description: string; path: string; noindex?: boolean };
+type Opts = { title: string; description: string; path: string; noindex?: boolean; image?: string };
 
 /** Metadatos por página con canonical y Open Graph. */
-export function pageMetadata({ title, description, path: rawPath, noindex }: Opts): Metadata {
+export function pageMetadata({ title, description, path: rawPath, noindex, image }: Opts): Metadata {
   const path = canonicalPath(rawPath);
+  const isHome = path === "/";
+  const resolvedTitle = isHome ? `${siteConfig.name} | ${title}` : `${title} | ${siteConfig.name}`;
+  const resolvedImage = image ?? (isHome ? undefined : "/opengraph-image");
   return {
-    title,
+    title: isHome ? { absolute: resolvedTitle } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "es_CO", url: path, siteName: siteConfig.name, title: `${title} | ${siteConfig.name}`, description },
-    twitter: { card: "summary_large_image", title: `${title} | ${siteConfig.name}`, description },
-    ...(noindex && { robots: { index: false, follow: true } }),
+    openGraph: {
+      type: "website",
+      locale: "es_CO",
+      url: path,
+      siteName: siteConfig.name,
+      title: resolvedTitle,
+      description,
+      ...(resolvedImage && {
+        images: [{ url: resolvedImage, ...(resolvedImage === "/opengraph-image" ? { width: 1200, height: 630 } : {}), alt: resolvedTitle }],
+      }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: resolvedTitle,
+      description,
+      ...(resolvedImage && { images: [{ url: resolvedImage, alt: resolvedTitle }] }),
+    },
+    robots: noindex || siteConfig.isPlaceholderUrl ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
 const orgId = () => `${siteConfig.url}/#organization`;
 
 export function organizationJsonLd() {
-  const sameAs = Object.values(siteConfig.social).filter(Boolean);
+  const sameAs = Object.values(siteConfig.social)
+    .map((url) => safeExternalUrl(url))
+    .filter((url): url is string => Boolean(url));
   const { city, country } = siteConfig.location;
   return {
     "@context": "https://schema.org",
@@ -52,7 +73,7 @@ export function serviceJsonLd(s: Service) {
     "@type": "Service",
     name: s.title,
     description: s.seoDescription,
-    url: `${siteConfig.url}/servicios/${s.slug}`,
+    url: `${siteConfig.url}${canonicalPath(`/servicios/${s.slug}`)}`,
     provider: { "@id": orgId() },
   };
 }

@@ -37,8 +37,7 @@ export function ProcessTimeline({ steps }: { steps: { title: string; text: strin
             data-i={i}
             data-lit={isLit}
             onMouseEnter={() => setActive(i)}
-            onClick={() => setActive(i)}
-            className="ap-step relative cursor-pointer pb-8 pl-10 md:pb-0 md:pl-0 md:pt-10"
+            className="ap-step relative pb-8 pl-10 md:pb-0 md:pl-0 md:pt-10"
           >
             <span
               aria-hidden="true"
@@ -52,12 +51,22 @@ export function ProcessTimeline({ steps }: { steps: { title: string; text: strin
               }`}
             />
             <div
-              className={`rounded-xl border p-4 transition ${
+              className={`rounded-xl border p-4 transition focus-within:ring-2 focus-within:ring-lime focus-within:outline-2 focus-within:outline-transparent ${
                 isCurrent ? "border-lime/45 bg-surface shadow-lg shadow-lime/5" : "border-transparent bg-surface/40 hover:border-border"
               }`}
             >
               <span className="font-mono text-xs text-lime">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-1 font-semibold text-text">{s.title}</h3>
+              <h3 className="mt-1 font-semibold text-text">
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  aria-current={isCurrent ? "step" : undefined}
+                  className="cursor-pointer text-left after:absolute after:inset-0 focus:outline-none"
+                >
+                  {s.title}
+                </button>
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
             </div>
           </li>

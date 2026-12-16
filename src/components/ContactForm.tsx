@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { validateContact, type ContactErrors, type ContactOptions, type ContactValues } from "@/lib/validation";
+import {
+  buildWhatsAppUrl,
+  sanitizeMessage,
+  sanitizeSingleLine,
+  validateContact,
+  type ContactErrors,
+  type ContactOptions,
+  type ContactValues,
+} from "@/lib/validation";
 import "@/styles/contact.css";
 
 const field = "contact-field mt-2 w-full rounded-lg border border-border bg-surface px-4 py-3 text-text";
@@ -13,11 +21,15 @@ export function ContactForm({ whatsapp, options }: { whatsapp: string; options: 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const value = (key: string) => String(data.get(key) ?? "").trim();
+    const single = (key: string) => sanitizeSingleLine(String(data.get(key) ?? ""));
     const values: ContactValues = {
-      name: value("name"), email: value("email"), company: value("company"),
-      projectType: value("projectType"), budget: value("budget"),
-      timeline: value("timeline"), message: value("message"),
+      name: single("name"),
+      email: single("email"),
+      company: single("company"),
+      projectType: single("projectType"),
+      budget: single("budget"),
+      timeline: single("timeline"),
+      message: sanitizeMessage(String(data.get("message") ?? "")),
     };
     const nextErrors = validateContact(values, options);
     setErrors(nextErrors);
@@ -35,7 +47,7 @@ export function ContactForm({ whatsapp, options }: { whatsapp: string; options: 
       "",
       "Descripción: " + values.message,
     ].join("\n");
-    const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message);
+    const url = buildWhatsAppUrl(whatsapp, message);
     setLink(url);
     window.open(url, "_blank", "noopener,noreferrer");
   }

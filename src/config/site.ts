@@ -26,7 +26,6 @@ export const siteConfig = {
 };
 
 export const mainNav = [
-  { href: "/proyectos", label: "Portafolio", requires: "projects" },
+  { href: "/proyectos", label: "Proyectos", requires: "projects" },
   { href: "/nosotros", label: "Nosotros" },
-  { href: "/blog", label: "Blog", requires: "posts" },
 ] as const;

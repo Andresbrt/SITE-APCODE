@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import type { Service } from "@/content/types";
 
+/** URLs canónicas con barra final (coincide con trailingSlash en next.config.ts). */
+export const canonicalPath = (p: string) => (p === "/" || p.endsWith("/") ? p : `${p}/`);
+
 type Opts = { title: string; description: string; path: string; noindex?: boolean };
 
 /** Metadatos por página con canonical y Open Graph. */
-export function pageMetadata({ title, description, path, noindex }: Opts): Metadata {
+export function pageMetadata({ title, description, path: rawPath, noindex }: Opts): Metadata {
+  const path = canonicalPath(rawPath);
   return {
     title,
     description,
@@ -57,6 +61,6 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${siteConfig.url}${it.path}` })),
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${siteConfig.url}${canonicalPath(it.path)}` })),
   };
 }

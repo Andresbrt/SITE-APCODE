@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
       <PageHeader
         title={p.name}
         intro={p.summary}
-        crumbs={[{ name: "Portafolio", path: "/proyectos" }, { name: p.name, path: `/proyectos/${p.slug}` }]}
+        crumbs={[{ name: "Proyectos", path: "/proyectos" }, { name: p.name, path: `/proyectos/${p.slug}` }]}
         actions={p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-lime px-6 py-3 font-semibold text-black hover:bg-lime-dark">Visitar sitio web ↗</a>}
       />
       <CaseStory project={p} />

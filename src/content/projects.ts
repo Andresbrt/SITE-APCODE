@@ -15,8 +15,8 @@ export const projects: Project[] = [
     result: "Los visitantes pueden explorar los proyectos disponibles, conocer a Grupo AAA y acceder a sus opciones de contacto desde el sitio.",
     url: "https://grupoaaa.com.co",
     preview: {
-      desktop: "/grupo-aaa-desktop.png",
-      mobile: "/grupo-aaa-mobile.png",
+      desktop: "/grupo-aaa-desktop.jpg",
+      mobile: "/grupo-aaa-mobile.jpg",
     },
   },
 ];

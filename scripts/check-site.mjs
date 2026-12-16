@@ -8,7 +8,8 @@ for (const m of sm.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) routes.add(
 let problems = 0;
 const bad = (m) => { problems++; console.log("  ✗", m); };
 const seen = new Set();
-const queue = [...routes];
+const norm = (p) => (p === "/" || p.endsWith("/") ? p : p + "/");
+const queue = [...routes].map(norm);
 const titles = new Map();
 while (queue.length) {
   const path = queue.pop();
@@ -25,13 +26,14 @@ while (queue.length) {
   if (!/<meta name="description" content="[^"]+"/.test(html)) bad("sin meta description");
   if (!/<link rel="canonical"/.test(html)) bad("sin canonical");
   for (const m of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
-    const href = m[1];
+    const href = norm(m[1]);
     if (/^\/(_next|icon|favicon)/.test(href) || /\.\w+$/.test(href)) continue;
     if (!seen.has(href)) queue.push(href);
   }
 }
 const head = await fetch(base + "/");
-for (const h of ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"])
+// Sitio estático: las cabeceras las pone el hosting (render.yaml). Solo se comprueban con CHECK_HEADERS=1.
+if (process.env.CHECK_HEADERS) for (const h of ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"])
   if (!head.headers.get(h)) bad(`falta cabecera ${h}`);
 console.log(problems ? `\n${problems} problema(s)` : "\nSin problemas encontrados");
 process.exit(problems ? 1 : 0);

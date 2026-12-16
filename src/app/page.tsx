@@ -22,7 +22,7 @@ export default function HomePage() {
       <Hero />
       <Process />
       {projects.length > 0 && (
-        <Section id="proyectos" title="Casos de éxito">
+        <Section id="proyectos" title="Proyectos">
           <ul className={projects.length === 1 ? "grid gap-6" : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>{projects.map((p) => <ProjectCard key={p.slug} p={p} featured={projects.length === 1} />)}</ul>
         </Section>
       )}

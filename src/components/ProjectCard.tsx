@@ -3,20 +3,20 @@ import type { Project } from "@/content/types";
 import { ProjectDevices } from "./ProjectDevices";
 import "@/styles/projects.css";
 
-export function ProjectCard({ p, featured = false }: { p: Project; featured?: boolean }) {
+export function ProjectCard({ p, featured = false, as: H = "h3", priority = false }: { p: Project; featured?: boolean; as?: "h2" | "h3"; priority?: boolean }) {
   return (
     <li className={"project-card " + (featured ? "project-featured" : "")}>
       <div className="project-card-copy">
         <p className="project-kicker">Proyecto web</p>
-        <h3><Link href={"/proyectos/" + p.slug} className="project-title-link">{p.name}</Link></h3>
+        <H><Link href={"/proyectos/" + p.slug} className="project-title-link">{p.name}</Link></H>
         <p className="project-summary">{p.summary}</p>
-        <span className="project-detail-label" aria-hidden="true">Ver caso de éxito →</span>
+        <span className="project-detail-label" aria-hidden="true">Ver proyecto →</span>
         {p.url && (
           <a href={p.url} target="_blank" rel="noopener noreferrer" className="project-external-link">Visitar sitio web ↗</a>
         )}
       </div>
       <div className="project-cover">
-        <ProjectDevices project={p} />
+        <ProjectDevices project={p} priority={priority} />
         <p className="project-preview-caption">{p.preview ? "Vista del proyecto" : "Vista ilustrativa"}</p>
       </div>
     </li>

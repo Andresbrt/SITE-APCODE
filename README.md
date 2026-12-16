@@ -1,6 +1,6 @@
 # AP Code Solutions
 
-Sitio corporativo con Next.js, React, TypeScript y Tailwind CSS.
+Sitio corporativo estático con Next.js 15 (App Router), React 19, TypeScript y Tailwind CSS 4.
 
 ## Desarrollo
 
@@ -8,52 +8,61 @@ Requiere Node.js 20 o superior.
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev
+npm run dev        # http://localhost:3000
+npm run lint       # comprobación de tipos
+npm run build      # exporta el sitio estático a out/
+npm start          # vista previa de out/ (usa "serve")
+npm run check      # con la vista previa en marcha: rutas, enlaces, h1, title/description/canonical
+                   # (CHECK_URL=http://localhost:3000 para otro puerto)
 ```
 
-Abre http://localhost:3000.
+## Estructura
 
-## Contenido
+- `src/config/site.ts`: datos de empresa, logotipo, WhatsApp, dominio y navegación.
+- `src/content/`: contenido tipado (`projects.ts`, `services.ts`, `posts.ts`, `es.ts`, `types.ts`). Sin lógica.
+- `src/lib/content.ts`: único punto de lectura del contenido (cambiarlo por un CMS en el futuro no afecta a las páginas).
+- `src/components/`: componentes reutilizables. `src/app/`: rutas.
+- `src/app/_pendientes/`: rutas listas pero **desactivadas** (servicios y blog).
 
-- `src/config/site.ts` contiene los datos de empresa, el logo, WhatsApp y la opción para mostrar servicios.
-- El logo original está en `public/ap-code-solutions.jpeg`.
-- `src/content/projects.ts` contiene el portafolio. Grupo AAA es el único proyecto publicado. Añade capturas, enlace y detalles solo cuando estén autorizados.
-- Para mostrar capturas en los marcos de escritorio, tableta y móvil, guarda las imágenes en `public/` y añade al proyecto `preview: { desktop: "/grupo-aaa-desktop.png", mobile: "/grupo-aaa-mobile.png" }`. Añade `url` con la dirección oficial para activar el botón «Visitar sitio web». Sin capturas se muestra una vista ilustrativa.
-- Los servicios permanecen ocultos con `showServices: false`.
-- El formulario prepara una consulta en WhatsApp con nombre, correo, empresa, tipo de proyecto, presupuesto, plazo y descripción. El visitante revisa y envía el mensaje desde WhatsApp. No se almacenan datos en el sitio.
+## Rutas activas
 
-## Publicación
+`/`, `/nosotros`, `/contacto`, `/proyectos`, `/proyectos/[slug]`, 404, `sitemap.xml`, `robots.txt` e imagen Open Graph.
 
-1. El dominio oficial está configurado en `.env.production` como `https://apcodesolutions.com.co`. Si el alojamiento define `NEXT_PUBLIC_SITE_URL`, usa el mismo valor.
-2. Despliega en un alojamiento compatible con Next.js, por ejemplo Vercel o un servidor Node.
-3. Ejecuta `npm run build` y `npm start` para producción local.
-4. Conecta el dominio al alojamiento y verifica HTTPS.
-5. Revisa `/robots.txt`, `/sitemap.xml` y el enlace de WhatsApp. Envía el sitemap a Google Search Console cuando el dominio esté activo.
+## Contacto
 
-Con el dominio de ejemplo se bloquea la indexación. Los valores públicos se incorporan durante la compilación, por lo que hay que volver a compilar si cambia el dominio.
+El formulario valida en el navegador y abre WhatsApp con el mensaje preparado; el visitante lo revisa y lo envía. El sitio no guarda ni envía datos. El número está en `src/config/site.ts` (`whatsapp`, con prefijo de país).
 
-## Comprobaciones
+## Cómo ampliar
 
-```bash
-npm run lint
-npm run build
-```
+- **Proyecto:** añade un objeto en `src/content/projects.ts` con `published: true` (solo con autorización del cliente). Las capturas van en `public/` y se enlazan con `preview`.
+- **Activar servicios:** mueve `src/app/_pendientes/servicios` a `src/app/servicios`, pon `showServices: true` en `site.ts`, añade el enlace en `mainNav` y las URLs en `src/app/sitemap.ts`. Edita los textos en `src/content/services.ts`.
+- **Activar blog:** mueve `src/app/_pendientes/blog` a `src/app/blog`, añade artículos en `posts.ts`, un enlace en `mainNav` y las URLs en el sitemap.
+- **Otro idioma o CMS:** el contenido está separado; ver `src/content/es.ts` y `src/lib/content.ts`.
+- **Guardar solicitudes o enviarlas a un CRM:** requiere un servidor. Habría que dejar el modo estático (quitar `output: "export"`) y crear una ruta `app/api/...` con validación en servidor, anti-spam y límite de peticiones.
 
-Con el servidor en marcha, `npm run check` revisa rutas y metadatos.
+## Publicación en Render (Static Site)
+
+El sitio se exporta como HTML (`output: "export"` en `next.config.ts`). Por eso no puede haber rutas de servidor (`app/api`) ni optimización de imágenes de Next (`images.unoptimized`).
+
+1. Sube el repositorio a GitHub.
+2. En Render crea un *Blueprint* (usa `render.yaml`) o un *Static Site* manual con comando de compilación `npm ci && npm run build` y carpeta de publicación `out`.
+3. Variable `NEXT_PUBLIC_SITE_URL=https://apcodesolutions.com.co` (en `render.yaml` y `.env.production`). Se incorpora al compilar: si cambia el dominio, hay que volver a compilar.
+4. Las cabeceras de seguridad (CSP, HSTS, etc.) se definen en `render.yaml`; en exportación estática `next.config.ts` no puede aplicarlas.
+5. Conecta el dominio propio en Render con los registros DNS que indique (TLS automático) y revisa la redirección entre `www` y el dominio sin `www`.
+6. Comprueba que una ruta inexistente muestra la página 404. Si no, añade una regla en el panel de Render.
+7. Abre `/robots.txt` y `/sitemap.xml`, verifica la propiedad en Google Search Console y envía el sitemap.
+8. Mide el sitio publicado con Lighthouse.
+
+Con el dominio de ejemplo (`example.com`) se bloquea la indexación.
+
+## Seguridad y privacidad
+
+- No hay servidor, base de datos ni secretos en el proyecto. Las variables `NEXT_PUBLIC_*` son públicas.
+- El número de WhatsApp es público en el sitio. Confirma que es el oficial.
+- No se usa analítica ni cookies. Si se añaden, documenta qué datos se recopilan.
+- Ejecuta `npm audit` antes de cada publicación. `package.json` fija `overrides.postcss` para corregir una vulnerabilidad en una dependencia interna de Next.
 
 ## Información pendiente
 
-El alojamiento debe confirmarse para publicar. WhatsApp está configurado con el prefijo colombiano +57.
-
-## Lista de publicación
-
-1. Instalar con `npm ci` y revisar `npm audit`.
-2. Ejecutar `npm run lint` y `npm run build`.
-3. Conectar el repositorio a un alojamiento compatible con Next.js y configurar `NEXT_PUBLIC_SITE_URL=https://apcodesolutions.com.co`.
-4. Conectar el dominio siguiendo los registros DNS que indique el alojamiento. Revisar HTTPS y la redirección entre la versión con y sin `www`.
-5. Revisar inicio, portafolio, caso de éxito y contacto desde móvil y escritorio. Confirmar que WhatsApp prepara el mensaje correcto.
-6. Abrir `/robots.txt` y `/sitemap.xml` en el dominio final. Verificar la propiedad en Google Search Console y enviar el sitemap.
-7. Medir rendimiento y accesibilidad en el sitio publicado. Añadir analítica solo cuando se definan los datos que se quieren medir y su tratamiento.
-
-La historia de Grupo AAA se edita en `src/content/projects.ts`. Confirma con el cliente la descripción de la necesidad antes de atribuirle un problema específico. Agrega resultados cuantitativos o testimonios solo cuando estén respaldados y autorizados.
+Correo oficial, redes sociales, ciudad y país (si se desean publicar), historia y equipo para "Nosotros", textos legales y política de privacidad, y nuevos proyectos con capturas autorizadas.
+</Content>
